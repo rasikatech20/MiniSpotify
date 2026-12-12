@@ -1,0 +1,148 @@
+/* OUTER WRAPPER INSIDE .bottom-bar */
+.bottom-bar > div {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(220px, 320px) 1fr minmax(140px, 240px);
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* EMPTY STATE ("No Current Song Playing") */
+.bottom-bar > div > h4 {
+    grid-column: 1 / -1;
+    margin: 0;
+    text-align: center;
+    color: #8f8f8f;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+}
+
+/* LEFT: CURRENT TRACK INFO (scoped to .bottom-bar so it doesn't clash with LeftBar) */
+.bottom-bar .song-card {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: unset;
+    padding: 6px 8px;
+    border-radius: 10px;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.bottom-bar .song-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bottom-bar .song-card img {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.bottom-bar .specific {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+}
+
+.bottom-bar .specific p:first-child {
+    margin: 0 0 3px;
+    color: #f5f5f5;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bottom-bar .specific p:last-child {
+    margin: 0;
+    color: #9a9a9a;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* HEART BUTTON */
+.bottom-bar .song-card button {
+    background: transparent;
+    border: none;
+    color: #ff654d;
+    font-size: 19px;
+    line-height: 1;
+    padding: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.bottom-bar .song-card button:hover {
+    color: #ff8570;
+    transform: scale(1.18);
+}
+
+.bottom-bar .song-card button:active {
+    transform: scale(0.92);
+}
+
+/* CENTER: AUDIO PLAYER */
+.bottom-bar .curr-song {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+}
+
+.bottom-bar .curr-song audio {
+    width: 100%;
+    max-width: 520px;
+    height: 38px;
+    border-radius: 999px;
+    outline: none;
+    /* Inverts native light Chrome/Edge audio controls into a sleek dark theme */
+    filter: invert(92%) hue-rotate(180deg) saturate(140%);
+    opacity: 0.92;
+    transition: opacity 0.2s ease;
+}
+
+.bottom-bar .curr-song audio:hover {
+    opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .bottom-bar > div {
+        grid-template-columns: minmax(170px, 230px) 1fr minmax(110px, 130px);
+        gap: 12px;
+    }
+
+    .bottom-bar .song-card img {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+}
+
+@media (max-width: 600px) {
+    .bottom-bar > div {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 10px;
+    }
+
+    .bottom-bar .song-card button {
+        display: none;
+    }
+}

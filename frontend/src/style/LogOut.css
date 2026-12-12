@@ -1,0 +1,43 @@
+.logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logout button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: linear-gradient(135deg, rgba(42, 22, 19, 0.96) 0%, rgba(22, 15, 15, 0.98) 100%);
+    color: #ffffff;
+
+    border: 1px solid rgba(255, 95, 58, 0.42);
+    border-radius: 999px;
+
+    padding: 9px 18px;
+
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: 0.2px;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+    cursor: pointer;
+
+    transition: all 0.22s ease;
+}
+
+.logout button:hover {
+    background: linear-gradient(135deg, #ff5a36 0%, #e03216 100%);
+    color: #ffffff;
+    border-color: #ff8c72;
+    box-shadow: 0 6px 18px rgba(255, 75, 38, 0.35);
+    transform: translateY(-1px) scale(1.03);
+}
+
+.logout button:active {
+    transform: scale(0.97);
+}

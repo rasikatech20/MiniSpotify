@@ -1,0 +1,45 @@
+import {useState,useEffect} from "react"
+import "../style/CurrentSongBar.css"
+import {useParams} from "react-router-dom"
+import axios from "axios"
+
+export default function CurrentSongBar({s}){
+    const [song,setSong]=useState("");
+    const {id}=useParams();
+    async function addToRecents(s){
+        try{
+            const url=`http://localhost:5000/api/users/${id}/addToRecent/${s._id}`;
+            const response=await axios.patch(url);
+        }
+        catch(Error){
+            console.log(Error);
+        }
+    }
+    useEffect(()=>{
+        setSong(s);
+        if(s)
+            addToRecents(s);
+    },[s]);
+    return (
+        <div className="current-song-bar">
+            <div className="head">
+                <h4>♫</h4>
+                <h4>Now Playing</h4>
+            </div>
+            {song=="" &&(
+                <h5>No Current Song Playing</h5>
+            )}
+            {song!="" && (
+                <div className="song-card">
+                    <img src={song.imageURL} alt="song pic" />
+                    <div className="desc">
+                        <h3>{song.songName}</h3>
+                        <h4>{song.artist}</h4>
+                    </div>
+                    <h4>♡</h4>
+                </div>
+            )}
+
+        </div>
+    );
+}
