@@ -2,6 +2,7 @@ import {useState,useEffect} from "react"
 import axios from "axios"
 import {useParams} from "react-router-dom"
 import "../style/SearchBar.css"
+import api from "../api.js"
 
 export default function SearchBar({ onSongAdded ,setCurrSong}){
     const [search,setSearch]=useState("");
@@ -13,7 +14,7 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
 
     async function Search(keyword){
         try{
-            const response= await axios.get(`http://localhost:5000/api/songs/search/${encodeURIComponent(keyword)}`);
+            const response= await api.get(`/songs/search/${encodeURIComponent(keyword)}`);
             setSongs(response.data);
             setMsg("Results");
         }
@@ -26,8 +27,8 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
         const arr = await Promise.all(
             songs.map(async (song) => {
                 try{
-                    const url=`http://localhost:5000/api/users/${id}/alreadyLiked/${song._id}`;
-                    await axios.get(url);
+                    const url=`/users/${id}/alreadyLiked/${song._id}`;
+                    await api.get(url);
                     return true;
                 }
                 catch(Error){
@@ -39,8 +40,8 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
     }
     async function removeFromLiked(s){
         try{
-            const url=`http://localhost:5000/api/users/${id}/deleteFromLiked/${s}`;
-            const response=await axios.delete(url);
+            const url=`/users/${id}/deleteFromLiked/${s}`;
+            const response=await api.delete(url);
             onSongAdded();
             await alreadyLiked();
         }
@@ -50,7 +51,7 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
     }
     async function AddToLiked(sid){
         try{
-            const response= await axios.post(`http://localhost:5000/api/users/${id}/addToLiked/${sid}`);
+            const response= await api.post(`/users/${id}/addToLiked/${sid}`);
             setAdd(response.data.message);
             onSongAdded();
             await alreadyLiked();

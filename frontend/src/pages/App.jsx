@@ -8,7 +8,7 @@ import RecentSongs from "../components/RecentSongs.jsx"
 import "../style/App.css"
 import {useState,useEffect} from "react"
 import {useParams} from "react-router-dom"
-import axios  from "axios"
+import api from "../api.js"
 
 export default function App(){
     const [refresh,setRefresh]=useState(0);
@@ -17,13 +17,13 @@ export default function App(){
     const [currSong,setCurrSong]=useState("");
 
     async function getUsername(){
-        const response=await axios.get(`http://localhost:5000/api/users/${id}/getUsername`);
+        const response=await api.get(`/users/${id}/getUsername`);
         setUser(response.data.username);
     }
     async function incCurrent(){
         try{
             if (!currSong?._id) return;
-            const response=await axios.patch(`http://localhost:5000/api/users/${id}/current/${currSong._id}`);
+            const response=await api.patch(`/users/${id}/current/${currSong._id}`);
             console.log(response);
         }
         catch(Error){

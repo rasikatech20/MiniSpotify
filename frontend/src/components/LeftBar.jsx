@@ -2,19 +2,20 @@ import axios from "axios"
 import "../style/LeftBar.css"
 import {useState,useEffect} from "react"
 import {useParams} from "react-router-dom"
+import api from "../api.js"
 
 export default function LeftBar({ refresh ,setCurrSong}){
     const [likedSongs ,setLikedSongs]=useState([]);
     const {id}=useParams();
     function getSongs(){
-        axios.get(`http://localhost:5000/api/users/${id}/likedSongs`).then(response=>{
+        api.get(`/users/${id}/likedSongs`).then(response=>{
             setLikedSongs(response.data);
         })
     }
     async function deleteSong(sid){
         try{
-            const url= `http://localhost:5000/api/users/${id}/deleteFromLiked/${sid}`;
-            await axios.delete(url);
+            const url= `/users/${id}/deleteFromLiked/${sid}`;
+            await api.delete(url);
             getSongs();
         }
         catch(Error){

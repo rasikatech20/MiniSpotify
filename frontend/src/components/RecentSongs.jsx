@@ -2,16 +2,17 @@ import axios from "axios"
 import {useState,useEffect} from "react"
 import "../style/RecentSongs.css"
 import {useParams} from "react-router-dom"
+import api from "../api.js"
 
 export default function RecentSongs({s ,setCurrSong}){
     const [song,setSong]=useState([]);
     const [msg,setMsg]=useState("");
     const {id}=useParams();
     async function getRecentSongs(){
-        const url=`http://localhost:5000/api/users/${id}/getRecentSongs`;
+        const url=`/users/${id}/getRecentSongs`;
         try{
             setMsg("");
-            const response=await axios.get(url);
+            const response=await api.get(url);
             setSong(response.data);
         }
         catch(Error){

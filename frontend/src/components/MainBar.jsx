@@ -2,6 +2,7 @@ import axios from "axios"
 import {useState,useEffect} from "react"
 import {useParams} from "react-router-dom"
 import "../style/MainBar.css"
+import api from "../api.js"
 
 export default function MainBar({s,setCurrent}){
     const [songs,setSongs]=useState([]);
@@ -9,8 +10,8 @@ export default function MainBar({s,setCurrent}){
     const {id}=useParams();
     async function getTop3Songs(){
         try{
-            const url=`http://localhost:5000/api/users/${id}/getTop3`;
-            const response=await axios.get(url);
+            const url=`/users/${id}/getTop3`;
+            const response=await api.get(url);
             setSongs(response.data);
         }
         catch(Error){

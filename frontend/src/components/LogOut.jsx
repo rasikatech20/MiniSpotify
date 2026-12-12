@@ -5,7 +5,10 @@ export default function LogOut(){
     const navigate=useNavigate();
     return (
         <div className="logout">
-            <button onClick={()=>{navigate("/",{replace :true})}}>👤LogOut ➜]</button>
+            <button onClick={()=>{
+                localStorage.removeItem("token");
+                navigate("/",{replace :true})}}
+                >👤LogOut ➜]</button>
         </div>
     );
 }

@@ -25,6 +25,7 @@ export default function Login(){
             }
             else{
                 setLogin(true);
+                localStorage.setItem("token", response.data.token); //savign in local storage the token that we got from backend
                 navigate(`/dashboard/${response.data.userId}`,{replace:true});
             }
         }
