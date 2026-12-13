@@ -126,7 +126,34 @@ html, body, #root {
     height: auto !important;
     flex-shrink: 0;
 }
+/* Fix squished/overlapping rows inside RecentSongs on desktop & tablet */
+@media (min-width: 601px) {
+    .mainbar > * > *,
+    .mainbar [class*="recent"] > *,
+    .mainbar [class*="Recent"] > *,
+    .mainbar [class*="track"] > *,
+    .mainbar [class*="item"] > * {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+    }
 
+    .mainbar [class*="recent"] [class*="row"],
+    .mainbar [class*="recent"] [class*="item"],
+    .mainbar [class*="recent"] [class*="card"],
+    .mainbar [class*="Recent"] [class*="row"],
+    .mainbar [class*="Recent"] [class*="item"],
+    .mainbar [class*="Recent"] [class*="card"] {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 56px;
+        height: auto !important;
+        margin-bottom: 8px;
+    }
+}
 .current-song > * {
     position: relative !important;
     width: 100% !important;
