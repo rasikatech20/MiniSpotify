@@ -2,6 +2,7 @@ import {useState,useEffect} from "react"
 import axios from "axios"
 import { useNavigate } from "react-router-dom";
 import "../style/Login.css";
+import api from "../api.js"
 
 export default function Login(){
     const [mode,setMode] =useState("");
@@ -18,7 +19,7 @@ export default function Login(){
             "password":password
         };
         try{
-            const response= await axios.post("http://localhost:5000/api/users/login",credentials)
+            const response= await api.post("/users/login",credentials)
             if(!response.data.userId){
                 setLogin(false);
                 setMsg(response.data.message);
@@ -42,7 +43,7 @@ export default function Login(){
             "password":password
         };
         try{
-            const response=await axios.post("http://localhost:5000/api/users/create-user",newcredentials)
+            const response=await api.post("/users/create-user",newcredentials)
             if(!response.data.userId){
                 setMsg(response.data.message);
             }
