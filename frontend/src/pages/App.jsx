@@ -113,7 +113,15 @@ export default function App() {
                     <p>Get Ready To Feel Emotions</p>
                 </div>
             </div>
+            <div className="mobile-drawer-controls">
+                <button onClick={() => setActiveDrawer("left")}>
+                    ♡ Your Library
+                </button>
 
+                <button onClick={() => setActiveDrawer("right")}>
+                    ♫ Now Playing
+                </button>
+            </div>
             <div className="dashboard-body">
                 <div className={`left-section ${activeDrawer === "left" ? "drawer-open" : ""}`}>
                     <LeftBar
@@ -149,10 +157,9 @@ export default function App() {
 
             <div className="bottom-bar">
                 <BottomBar s={currSong} />
-            </div>
-
-            <div className="logOut">
-                <LogOut />
+                <div className="bottom-logout">
+                    <LogOut />
+                </div>
             </div>
         </div>
     )
