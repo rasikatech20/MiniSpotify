@@ -119,6 +119,7 @@ export default function App() {
                     <LeftBar
                         refresh={refresh}
                         setCurrSong={setCurrSong}
+                        onClose={() => setActiveDrawer(null)}
                     />
                 </div>
 

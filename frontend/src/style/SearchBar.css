@@ -1,7 +1,5 @@
 
-/* =================================
-   MAIN SEARCH CONTAINER
-================================= */
+/* MAIN SEARCH CONTAINER */
 
 .search-result {
     position: relative;
@@ -11,35 +9,29 @@
     min-width: 0;
     margin: 0 auto;
     font-family: Arial, sans-serif;
-    color: #ffffff;
+    color: #fff;
     z-index: 30;
 }
 
-/* =================================
-   SEARCH BAR
-================================= */
+/* SEARCH BAR */
 
 .search-bar {
     position: relative;
     width: 100%;
     height: 50px;
-
     display: flex;
     align-items: center;
     gap: 15px;
-
     padding: 0 18px;
     border-radius: 30px;
-
     background: #242424;
     border: 1px solid #303030;
     box-sizing: border-box;
-
     z-index: 2;
 }
 
 .search-bar:focus-within {
-    border-color: #777777;
+    border-color: #777;
 }
 
 .search-icon {
@@ -51,12 +43,10 @@
 .search-bar input {
     flex: 1;
     min-width: 0;
-
     background: transparent;
     border: none;
     outline: none;
-
-    color: #ffffff;
+    color: #fff;
     font-size: 16px;
 }
 
@@ -68,32 +58,24 @@
     width: 42px;
     height: 30px;
     flex-shrink: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 7px;
     background: #353535;
-
-    color: #cccccc;
+    color: #ccc;
     font-size: 16px;
 }
 
-/* =================================
-   SEARCH DROPDOWN WRAPPER
-================================= */
+/* DROPDOWN */
 
 .search-dropdown {
     position: absolute;
-
     top: calc(100% + 10px);
     left: 0;
     right: 0;
-
     width: 100%;
     box-sizing: border-box;
-
     z-index: 100;
 }
 
@@ -101,26 +83,19 @@
     display: none;
 }
 
-/* =================================
-   SEARCH RESULTS
-================================= */
+/* RESULTS CONTAINER */
 
 .search-page {
     position: relative;
-
     width: 100%;
     max-height: 320px;
-
     box-sizing: border-box;
     overflow-y: auto;
     overflow-x: hidden;
-
     padding: 8px;
     border-radius: 12px;
-
     background: #191919;
     border: 1px solid #2e2e2e;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
 }
 
@@ -128,27 +103,20 @@
     display: none;
 }
 
-/* =================================
-   INDIVIDUAL SONG CARD
-================================= */
+/* SONG CARD */
 
 .search-page .song-card {
     display: flex;
     align-items: center;
     gap: 12px;
-
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-
     padding: 9px;
     margin-bottom: 5px;
-
     border-radius: 8px;
     background: transparent;
-
     cursor: pointer;
-
     transition: background 0.2s ease;
 }
 
@@ -161,13 +129,10 @@
     background: #302522;
 }
 
-/* SONG IMAGE */
-
 .search-page .song-card img {
     width: 45px;
     height: 45px;
     flex-shrink: 0;
-
     border-radius: 6px;
     object-fit: cover;
 }
@@ -181,11 +146,9 @@
 
 .search-page .specific p:first-child {
     margin: 0 0 5px;
-
-    color: #ffffff;
+    color: #fff;
     font-size: 14px;
     font-weight: 600;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -193,30 +156,23 @@
 
 .search-page .specific p:last-child {
     margin: 0;
-
-    color: #aaaaaa;
+    color: #aaa;
     font-size: 12px;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
-/* =================================
-   LIKE BUTTON
-================================= */
+/* LIKE BUTTON */
 
 .search-page .song-card button {
     background: transparent;
     border: none;
     flex-shrink: 0;
-
     color: #ff705c;
     font-size: 22px;
-
     padding: 5px;
     cursor: pointer;
-
     transition: transform 0.2s ease;
 }
 
@@ -225,42 +181,30 @@
     color: #ff513b;
 }
 
-/* =================================
-   NOT FOUND MESSAGE
-================================= */
+/* NOT FOUND */
 
 .not-found {
     padding: 12px;
-
     text-align: center;
     font-size: 13px;
-    color: #aaaaaa;
+    color: #aaa;
 }
 
-/* =================================
-   LIKED CONFIRMATION MESSAGE
-================================= */
+/* LIKED MESSAGE */
 
 .liked {
     position: relative;
-
     width: 100%;
     box-sizing: border-box;
-
     padding: 12px;
     margin-top: 8px;
-
     border-radius: 10px;
-
     background: #242424;
     border: 1px solid #383838;
-
     text-align: center;
     font-size: 13px;
     color: #ff705c;
-
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
-
     animation: likedAppear 0.25s ease;
 }
 
@@ -273,23 +217,20 @@
         opacity: 0;
         transform: translateY(-5px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =================================
-   SCROLLBAR
-================================= */
+/* SCROLLBAR */
 
 .search-page::-webkit-scrollbar {
     width: 5px;
 }
 
 .search-page::-webkit-scrollbar-thumb {
-    background: #444444;
+    background: #444;
     border-radius: 10px;
 }
 
@@ -297,14 +238,10 @@
     background: transparent;
 }
 
-/* =================================
-   MOBILE RESPONSIVE
-================================= */
+/* MOBILE */
 
 @media (max-width: 600px) {
-
     .search-result {
-        flex: 1;
         width: 100%;
         max-width: none;
         min-width: 0;
@@ -312,47 +249,35 @@
     }
 
     .search-bar {
-        width: 100%;
         height: 44px;
-        padding: 0 12px;
-        gap: 10px;
+        padding: 0 10px;
+        gap: 8px;
     }
 
     .search-icon {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .search-bar input {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     .search-shortcut {
-        width: 32px;
-        height: 28px;
-        font-size: 14px;
+        display: none;
     }
-
-    /* Dropdown spans mobile screen */
 
     .search-dropdown {
         position: fixed;
         top: 76px;
-        left: 12px;
-        right: 12px;
-
+        left: 10px;
+        right: 10px;
         width: auto;
-        max-width: none;
         z-index: 100;
     }
 
     .search-page {
-        width: 100%;
         max-height: calc(100dvh - 160px);
-        overflow-x: hidden;
-        overflow-y: auto;
-
         padding: 8px;
-        border-radius: 12px;
     }
 
     .search-page .song-card {

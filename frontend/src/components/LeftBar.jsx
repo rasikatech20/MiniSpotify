@@ -4,7 +4,7 @@ import {useState,useEffect} from "react"
 import {useParams} from "react-router-dom"
 import api from "../api.js"
 
-export default function LeftBar({ refresh ,setCurrSong}){
+export default function LeftBar({ refresh ,setCurrSong, onClose}){
     const [likedSongs ,setLikedSongs]=useState([]);
     const {id}=useParams();
     function getSongs(){
@@ -40,7 +40,7 @@ export default function LeftBar({ refresh ,setCurrSong}){
             <h5 className="section-label">SAVED TRACKS</h5>
             <div className="songs-list">
                 {likedSongs.map(s => (
-                    <div className="song-card" key={s._id} onClick={()=>{setCurrSong(s)}}>
+                    <div className="song-card" key={s._id} onClick={()=>{setCurrSong(s);onClose();}}>
                         <img src={s.imageURL} alt="song pic" />
 
                         <div className="specific">

@@ -1,63 +1,39 @@
-/* =====================================
-   RECENT SONGS CONTAINER
-===================================== */
 
 .recents {
     width: 100%;
     height: 100%;
     min-height: 0;
     padding: 15px 18px;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 9px;
-
-    background: linear-gradient(
-        180deg,
-        rgba(30, 17, 15, 0.94) 0%,
-        rgba(14, 12, 12, 0.98) 100%
-    );
-
-    border: 1px solid rgba(255, 92, 56, 0.24);
+    background: linear-gradient(180deg, rgba(30,17,15,.94), rgba(14,12,12,.98));
+    border: 1px solid rgba(255,92,56,.24);
     border-radius: 16px;
-
     backdrop-filter: blur(14px);
-    box-shadow:
-        0 12px 32px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 140, 105, 0.12);
-
+    box-shadow: 0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,140,105,.12);
     overflow: hidden;
 }
-
-/* =====================================
-   HEADING (MATCHES TOP 3 TRACKS EDITORIAL VIBE)
-===================================== */
 
 .recents h3 {
     flex-shrink: 0;
     position: relative;
-
     display: flex;
     align-items: center;
     gap: 10px;
-
     margin: 0 0 2px;
     padding: 0 0 11px 12px;
-
     font-size: 16.5px;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 1.4px;
-
-    background: linear-gradient(90deg, #ffffff 0%, #ffb6a3 65%, #ff6b4a 100%);
+    background: linear-gradient(90deg,#fff 0%,#ffb6a3 65%,#ff6b4a 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-
-    border-bottom: 1px solid rgba(255, 95, 58, 0.22);
+    border-bottom: 1px solid rgba(255,95,58,.22);
 }
 
-/* Glowing orangish-red accent bar on the left of the heading */
 .recents h3::before {
     content: "";
     position: absolute;
@@ -66,29 +42,22 @@
     bottom: 13px;
     width: 4px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #ff6b4a 0%, #d92b14 100%);
-    box-shadow: 0 0 10px rgba(255, 85, 45, 0.65);
+    background: linear-gradient(180deg,#ff6b4a,#d92b14);
+    box-shadow: 0 0 10px rgba(255,85,45,.65);
 }
 
-/* Subtle pill tag on the right side of the heading */
 .recents h3::after {
     content: "HISTORY";
     margin-left: auto;
     padding: 3px 9px;
     border-radius: 999px;
-
     font-size: 9.5px;
     font-weight: 800;
     letter-spacing: 1.6px;
-
-    background: rgba(255, 78, 38, 0.14);
-    border: 1px solid rgba(255, 95, 58, 0.35);
+    background: rgba(255,78,38,.14);
+    border: 1px solid rgba(255,95,58,.35);
     -webkit-text-fill-color: #ff8566;
 }
-
-/* =====================================
-   INDIVIDUAL SONG ROW (SPOTIFY TRACKLIST STYLE)
-===================================== */
 
 .recents .song-card {
     width: 100%;
@@ -96,48 +65,29 @@
     flex: 1 1 0;
     min-height: 0;
     max-height: 70px;
-
     display: flex;
     align-items: center;
     gap: 14px;
-
     padding: 8px 14px;
-
-    background: linear-gradient(
-        90deg,
-        rgba(34, 22, 20, 0.92) 0%,
-        rgba(22, 16, 16, 0.96) 100%
-    );
-
-    border: 1px solid rgba(255, 110, 75, 0.18);
+    background: linear-gradient(90deg,rgba(34,22,20,.92),rgba(22,16,16,.96));
+    border: 1px solid rgba(255,110,75,.18);
     border-radius: 11px;
-
     cursor: pointer;
-
-    transition:
-        transform 0.22s ease,
-        background 0.22s ease,
-        border-color 0.22s ease,
-        box-shadow 0.22s ease;
-
+    transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
     opacity: 0;
-    animation: slideIn 0.45s ease forwards;
+    animation: slideIn .45s ease forwards;
 }
 
-/* =====================================
-   STAGGERED ENTRANCE ANIMATION
-===================================== */
-
 .recents .song-card:nth-child(2) {
-    animation-delay: 0.08s;
+    animation-delay: .08s;
 }
 
 .recents .song-card:nth-child(3) {
-    animation-delay: 0.16s;
+    animation-delay: .16s;
 }
 
 .recents .song-card:nth-child(4) {
-    animation-delay: 0.24s;
+    animation-delay: .24s;
 }
 
 @keyframes slideIn {
@@ -145,101 +95,63 @@
         opacity: 0;
         transform: translateY(10px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* =====================================
-   SONG CARD HOVER EFFECT (ORANGISH-RED)
-===================================== */
-
 .recents .song-card:hover {
     transform: translateX(4px);
-
-    background: linear-gradient(
-        90deg,
-        rgba(255, 78, 38, 0.24) 0%,
-        rgba(46, 24, 21, 0.96) 100%
-    );
-
-    border-color: rgba(255, 95, 58, 0.7);
-
-    box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.42),
-        0 0 14px rgba(255, 78, 38, 0.18);
+    background: linear-gradient(90deg,rgba(255,78,38,.24),rgba(46,24,21,.96));
+    border-color: rgba(255,95,58,.7);
+    box-shadow: 0 6px 18px rgba(0,0,0,.42), 0 0 14px rgba(255,78,38,.18);
 }
-
-/* =====================================
-   SONG NUMBER BADGE
-===================================== */
 
 .recents .song-card h5 {
     width: 24px;
     height: 24px;
     min-width: 24px;
     margin: 0;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
-    background: rgba(255, 78, 38, 0.14);
-    border: 1px solid rgba(255, 95, 58, 0.35);
-
+    background: rgba(255,78,38,.14);
+    border: 1px solid rgba(255,95,58,.35);
     color: #ff7959;
     font-size: 12px;
     font-weight: 800;
-
-    transition: all 0.22s ease;
+    transition: all .22s ease;
 }
 
 .recents .song-card:hover h5 {
     background: #ff4d2d;
     border-color: #ff8c72;
-    color: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 78, 38, 0.45);
+    color: #fff;
+    box-shadow: 0 0 10px rgba(255,78,38,.45);
 }
-
-/* =====================================
-   ALBUM COVER
-===================================== */
 
 .recents .song-card img {
     width: 46px;
     height: 46px;
-
     object-fit: cover;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-
+    border: 1px solid rgba(255,255,255,.14);
     flex-shrink: 0;
-
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
-
-    transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,.45);
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
 
 .recents .song-card:hover img {
     transform: scale(1.06);
-    border-color: rgba(255, 115, 80, 0.55);
-    box-shadow: 0 0 14px rgba(255, 78, 38, 0.38);
+    border-color: rgba(255,115,80,.55);
+    box-shadow: 0 0 14px rgba(255,78,38,.38);
 }
-
-/* =====================================
-   SONG DETAILS
-===================================== */
 
 .recents .specific {
     flex: 1;
     min-width: 0;
-
     display: flex;
     flex-direction: column;
     gap: 3px;
@@ -247,16 +159,13 @@
 
 .recents .specific p:first-child {
     margin: 0;
-    color: #ffffff;
-
+    color: #fff;
     font-size: 14px;
     font-weight: 700;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-
-    transition: color 0.2s ease;
+    transition: color .2s ease;
 }
 
 .recents .song-card:hover .specific p:first-child {
@@ -266,18 +175,12 @@
 .recents .specific p:last-child {
     margin: 0;
     color: #a39592;
-
     font-size: 11.5px;
     font-weight: 500;
-
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
-/* =====================================
-   EMPTY / ERROR MESSAGE
-===================================== */
 
 .recents h4 {
     margin: auto 0;
@@ -287,28 +190,57 @@
     padding: 16px;
 }
 
-/* =====================================
-   RESPONSIVE DESIGN
-===================================== */
+/* MOBILE */
 
 @media (max-width: 600px) {
     .recents {
-        padding: 12px 14px;
-        gap: 7px;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        padding: 13px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 10px;
+        overflow: visible;
+        border-radius: 14px;
     }
 
     .recents h3 {
-        font-size: 14px;
-        letter-spacing: 1px;
+        width: 100%;
+        font-size: 12px;
+        letter-spacing: .5px;
+        gap: 5px;
+        padding: 0 0 10px 10px;
+    }
+
+    .recents h3::before {
+        width: 3px;
     }
 
     .recents h3::after {
-        display: none;
+        padding: 3px 6px;
+        font-size: 8px;
+        letter-spacing: .8px;
     }
 
     .recents .song-card {
-        padding: 7px 10px;
-        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        min-height: 64px;
+        height: 64px;
+        max-height: none;
+        flex: 0 0 auto;
+        padding: 7px 9px;
+        gap: 9px;
+        border-radius: 10px;
+    }
+
+    .recents .song-card h5 {
+        width: 22px;
+        height: 22px;
+        min-width: 22px;
+        font-size: 10px;
     }
 
     .recents .song-card img {
@@ -316,11 +248,26 @@
         height: 42px;
     }
 
+    .recents .specific {
+        min-width: 0;
+        gap: 4px;
+    }
+
     .recents .specific p:first-child {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .recents .specific p:last-child {
-        font-size: 11px;
+        font-size: 10px;
+    }
+
+    .recents .song-card:hover,
+    .recents .song-card:hover img {
+        transform: none;
+    }
+
+    .recents h4 {
+        min-height: 80px;
+        font-size: 12px;
     }
 }

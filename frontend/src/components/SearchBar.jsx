@@ -89,7 +89,13 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
                             {
                                 songs.length!=0 && msg && (
                                     songs.map((s,index) => (
-                                        <div className="song-card" key={s._id} onClick={()=>setCurrSong(s)}>
+                                        <div className="song-card" key={s._id} onClick={() => {
+                                                                                    setCurrSong(s);
+                                                                                    setSearch("");
+                                                                                    setSongs([]);
+                                                                                    setMsg("");
+                                                                                    setAdd("");
+                                                                                }}>
                                             <img src={s.imageURL} alt="song pic" />
                                             <div className="specific">
                                                 <p>{s.songName}</p>
