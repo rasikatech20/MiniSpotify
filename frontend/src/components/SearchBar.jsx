@@ -83,43 +83,45 @@ export default function SearchBar({ onSongAdded ,setCurrSong}){
                 />
                 <span className="search-shortcut">/</span>
             </div>
-            <div className="search-dropdown">
-                <div className="search-page">
-                        {
-                            songs.length!=0 && msg && (
-                                songs.map((s,index) => (
-                                    <div className="song-card" key={s._id} onClick={()=>setCurrSong(s)}>
-                                        <img src={s.imageURL} alt="song pic" />
-                                        <div className="specific">
-                                            <p>{s.songName}</p>
-                                            <p>{s.artist}</p>
+            {(songs.length > 0 || (search.trim() !== "" && msg !== "")) && (
+                <div className="search-dropdown">
+                    <div className="search-page">
+                            {
+                                songs.length!=0 && msg && (
+                                    songs.map((s,index) => (
+                                        <div className="song-card" key={s._id} onClick={()=>setCurrSong(s)}>
+                                            <img src={s.imageURL} alt="song pic" />
+                                            <div className="specific">
+                                                <p>{s.songName}</p>
+                                                <p>{s.artist}</p>
+                                            </div>
+                                            {!liked[index] && <button onClick={(e)=>{
+                                                e.stopPropagation();
+                                                AddToLiked(s._id)}}>♡︎</button>}
+                                            {liked[index] && <button onClick={(e)=>{
+                                                e.stopPropagation();
+                                                removeFromLiked(s._id)}}>❤︎</button>}
                                         </div>
-                                        {!liked[index] && <button onClick={(e)=>{
-                                            e.stopPropagation();
-                                            AddToLiked(s._id)}}>♡︎</button>}
-                                        {liked[index] && <button onClick={(e)=>{
-                                            e.stopPropagation();
-                                            removeFromLiked(s._id)}}>❤︎</button>}
+                                    ))
+                                )
+                            }
+                            {
+                                songs.length==0 && search!="" && msg && (
+                                    <div className="not-found">
+                                        <p>{msg}</p>
                                     </div>
-                                ))
-                            )
-                        }
-                        {
-                            songs.length==0 && search!="" && msg && (
-                                <div className="not-found">
-                                    <p>{msg}</p>
-                                </div>
-                            )
-                        }
+                                )
+                            }
+                    </div>
+                    {
+                        add!="" && search!="" && (
+                            <div className="liked">
+                                <p>{add}</p>
+                            </div>
+                        )
+                    }
                 </div>
-                {
-                    add!="" && search!="" && (
-                        <div className="liked">
-                            <p>{add}</p>
-                        </div>
-                    )
-                }
-            </div>
+            )}
         </div>
     );
 }

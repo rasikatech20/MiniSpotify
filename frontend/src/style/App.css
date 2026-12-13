@@ -1,107 +1,66 @@
-/* =====================================
-   GLOBAL RESET
-===================================== */
 
 * {
     box-sizing: border-box;
 }
 
-html, body, #root {
-    margin: 0;
-    padding: 0;
+html,
+body,
+#root {
     width: 100%;
     height: 100%;
+    margin: 0;
+    padding: 0;
     overflow: hidden;
-    background: #140805;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #ffffff;
 }
 
-/* =====================================
-   MAIN APP + VIBRANT ORANGISH-RED BACKDROP
-===================================== */
+body {
+    background: #100806;
+    color: white;
+    font-family: Arial, sans-serif;
+}
 
 .app {
-    width: 100%;
-    height: 100vh;
     position: relative;
     isolation: isolate;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
-    background: linear-gradient(
-        135deg,
-        #2b0d07 0%,
-        #1c0905 48%,
-        #2e1008 100%
-    );
+    background: linear-gradient(135deg, #1b0b06, #351008, #160807);
 }
 
-/* Rich warm ember, sunset-orange, and crimson-red glow */
+/* Background glow */
 .app::before {
     content: "";
     position: absolute;
-    inset: -25%;
+    inset: -30%;
     z-index: -1;
     pointer-events: none;
-
     background:
-        radial-gradient(
-            ellipse at 16% 18%,
-            rgba(255, 86, 34, 0.58),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 82% 14%,
-            rgba(255, 58, 24, 0.48),
-            transparent 46%
-        ),
-        radial-gradient(
-            ellipse at 52% 52%,
-            rgba(255, 112, 42, 0.34),
-            transparent 50%
-        ),
-        radial-gradient(
-            ellipse at 18% 86%,
-            rgba(235, 48, 20, 0.44),
-            transparent 45%
-        ),
-        radial-gradient(
-            ellipse at 88% 82%,
-            rgba(255, 92, 36, 0.38),
-            transparent 46%
-        );
-
-    filter: blur(78px);
-    animation: orangeAurora 18s ease-in-out infinite alternate;
+        radial-gradient(circle at 20% 20%, rgba(255, 75, 25, 0.18), transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255, 120, 40, 0.13), transparent 35%);
+    animation: orangeAurora 12s ease-in-out infinite alternate;
 }
 
 @keyframes orangeAurora {
-    0% {
-        transform: translate(-3%, -2%) rotate(0deg) scale(1);
+    from {
+        transform: translate(-2%, -1%) scale(1);
     }
 
-    50% {
-        transform: translate(3%, 2%) rotate(7deg) scale(1.1);
-    }
-
-    100% {
-        transform: translate(-2%, 3%) rotate(-6deg) scale(1.05);
+    to {
+        transform: translate(2%, 1%) scale(1.08);
     }
 }
 
-/* =====================================
-   HEADER
-===================================== */
-
+/* Header */
 .header {
     position: relative;
     z-index: 2;
-
+    display: flex;
+    align-items: center;
     width: 100%;
     height: 72px;
     padding: 0 24px;
-
-    display: flex;
-    align-items: center;
     gap: 14px;
 }
 
@@ -109,16 +68,11 @@ html, body, #root {
     width: 40px;
     height: 40px;
     object-fit: contain;
-    flex-shrink: 0;
-    filter: drop-shadow(0 0 14px rgba(255, 92, 42, 0.65));
 }
 
 .header > h4 {
     margin: 0;
-    color: #ffffff;
     font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -0.4px;
     white-space: nowrap;
 }
 
@@ -127,82 +81,51 @@ html, body, #root {
     left: 50%;
     transform: translateX(-50%);
     width: min(38%, 620px);
-
-    display: flex;
-    justify-content: center;
+    min-width: 0;
 }
 
 .welcome-box {
     margin-left: auto;
     text-align: right;
-    flex-shrink: 0;
+    white-space: nowrap;
 }
 
 .welcome-box h4 {
-    margin: 0 0 3px;
-    color: #ff8461;
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: -0.2px;
+    margin: 0;
 }
 
 .welcome-box p {
-    margin: 0;
-    color: #e0beb4;
-    font-size: 11.5px;
-    letter-spacing: 0.4px;
+    margin: 4px 0 0;
+    font-size: 12px;
+    opacity: 0.75;
 }
 
-/* =====================================
-   DASHBOARD GRID (EVEN LEFT & RIGHT OUTER MARGINS)
-===================================== */
-
+/* Main dashboard */
 .dashboard-body {
-    position: relative;
-    z-index: 1;
-
     display: grid;
-    grid-template-columns:
-        minmax(260px, 0.92fr)
-        minmax(0, 2.12fr)
-        minmax(260px, 0.92fr);
-
+    grid-template-columns: minmax(260px, 0.92fr) minmax(0, 2.12fr) minmax(260px, 0.92fr);
     gap: 16px;
-
     width: 100%;
     height: calc(100vh - 150px);
-
+    height: calc(100dvh - 150px);
     padding: 4px 24px 10px;
-
     overflow: hidden;
-    min-height: 0;
 }
-
-/* =====================================
-   LEFT LIBRARY
-===================================== */
 
 .left-section {
-    min-width: 0;
-    min-height: 0;
     width: 100%;
     height: 100%;
+    min-width: 0;
     overflow: hidden;
 }
-
-/* =====================================
-   CENTRE SECTION
-===================================== */
 
 .mainbar {
     display: grid;
     grid-template-rows: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 14px;
-
-    min-width: 0;
-    min-height: 0;
     width: 100%;
     height: 100%;
+    min-width: 0;
     overflow: hidden;
 }
 
@@ -212,65 +135,43 @@ html, body, #root {
     overflow: hidden;
 }
 
-/* =====================================
-   CURRENT SONG PANEL (FITS SNUG AROUND CARD)
-===================================== */
-
 .current-song {
     width: 100%;
     height: fit-content;
-    min-height: 0;
-
-    justify-self: stretch;
-    align-self: start;
-
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 16px;
-
+    min-width: 0;
     overflow: visible;
+    background: transparent;
 }
 
-/* =====================================
-   BOTTOM MUSIC BAR (SPOTIFY PLAYER)
-===================================== */
-
+/* Bottom music player */
 .bottom-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-
-    height: 78px;
-
-    background: linear-gradient(90deg, #1a0b08 0%, #110807 50%, #1d0c08 100%);
-    border-top: 1px solid rgba(255, 102, 54, 0.35);
-    box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
-
+    z-index: 25;
     display: flex;
     align-items: center;
-
+    width: 100%;
+    height: 78px;
     padding: 0 24px;
-
-    z-index: 25;
+    background: linear-gradient(180deg, rgba(25, 10, 6, 0.96), #100806);
 }
 
-/* =====================================
-   LOGOUT
-===================================== */
-
+/* Logout */
 .logOut {
     position: fixed;
-    bottom: 20px;
     right: 24px;
+    bottom: 20px;
     z-index: 30;
 }
 
-/* =====================================
-   SHORTER DESKTOP SCREENS
-===================================== */
+/* Drawer overlay */
+.drawer-overlay {
+    display: none;
+}
 
+/* Short screens */
 @media (max-height: 720px) {
     .header {
         height: 62px;
@@ -278,6 +179,7 @@ html, body, #root {
 
     .dashboard-body {
         height: calc(100vh - 138px);
+        height: calc(100dvh - 138px);
     }
 
     .bottom-bar {
@@ -285,11 +187,8 @@ html, body, #root {
     }
 }
 
-/* =====================================
-   TABLET
-===================================== */
-
-@media (max-width: 1000px) {
+/* Tablet */
+@media (min-width: 601px) and (max-width: 1000px) {
     .header {
         padding: 0 18px;
     }
@@ -298,41 +197,51 @@ html, body, #root {
         font-size: 20px;
     }
 
-    .dashboard-body {
-        grid-template-columns:
-            minmax(220px, 0.95fr)
-            minmax(0, 1.7fr);
+    .search-wrapper {
+        width: 36%;
+    }
 
-        padding: 6px 18px 10px;
+    .dashboard-body {
+        grid-template-columns: minmax(220px, 0.95fr) minmax(0, 1.7fr);
         gap: 14px;
+        padding: 6px 18px 10px;
     }
 
     .current-song {
         display: none;
     }
-
-    .search-wrapper {
-        width: 36%;
-    }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
-
+/* Mobile */
 @media (max-width: 600px) {
+    .app {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
     .header {
-        height: 62px;
-        padding: 0 14px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 70;
+        display: flex;
+        width: 100%;
+        height: 68px;
+        padding: 0 12px;
+        gap: 8px;
+        background: rgba(25, 9, 5, 0.96);
+        backdrop-filter: blur(14px);
     }
 
     .header img {
-        width: 34px;
-        height: 34px;
+        width: 30px;
+        height: 30px;
     }
 
     .header > h4 {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .welcome-box {
@@ -343,29 +252,111 @@ html, body, #root {
         position: relative;
         left: auto;
         transform: none;
-        width: auto;
         flex: 1;
+        width: auto;
         min-width: 0;
     }
 
+    /* Scrollable center content */
     .dashboard-body {
-        height: calc(100vh - 136px);
-        grid-template-columns: 1fr;
-        padding: 6px 14px;
-        gap: 10px;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        bottom: 74px;
+        left: 0;
+        display: block;
+        width: 100%;
+        height: auto;
+        padding: 14px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scrollbar-width: none;
     }
 
-    .left-section {
+    .dashboard-body::-webkit-scrollbar {
         display: none;
     }
 
+    .mainbar {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 18px;
+        overflow: visible;
+    }
+
+    .mainbar > * {
+        flex-shrink: 0;
+        width: 100%;
+        min-width: 0;
+        min-height: 200px;
+        overflow: visible;
+    }
+
+    /* Left and right drawers */
+    .left-section,
+    .current-song {
+        position: fixed;
+        top: 68px;
+        bottom: 74px;
+        z-index: 60;
+        display: block;
+        width: min(86vw, 360px);
+        height: auto;
+        padding: 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: #1b0d09;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.45);
+        transition: transform 0.28s ease;
+        overscroll-behavior: contain;
+    }
+
+    .left-section {
+        left: 0;
+        transform: translateX(-105%);
+        border-radius: 0 16px 16px 0;
+    }
+
+    .current-song {
+        right: 0;
+        transform: translateX(105%);
+        border-radius: 16px 0 0 16px;
+    }
+
+    .left-section.drawer-open,
+    .current-song.drawer-open {
+        transform: translateX(0);
+    }
+
+    /* Dark background behind an open drawer */
+    .drawer-overlay {
+        position: fixed;
+        top: 68px;
+        right: 0;
+        bottom: 74px;
+        left: 0;
+        z-index: 50;
+        display: block;
+        background: rgba(0, 0, 0, 0.58);
+        backdrop-filter: blur(2px);
+    }
+
+    /* Fixed bottom player */
     .bottom-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        width: 100%;
         height: 74px;
-        padding: 0 14px;
+        padding: 0 10px;
     }
 
     .logOut {
-        right: 14px;
-        bottom: 18px;
+        display: none;
     }
 }
