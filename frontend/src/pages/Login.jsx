@@ -48,6 +48,7 @@ export default function Login(){
                 setMsg(response.data.message);
             }
             else{
+                localStorage.setItem("token", response.data.token);
                 navigate(`/dashboard/${response.data.userId}`,{replace:true});
             }
         }

@@ -25,8 +25,14 @@ async function createUser(req,res){
             "plays":[],
             "recents":[]
         });
+        const token=jwt.sign(
+                    {userId:newUser._id},
+                    process.env.JWT_SECRET,
+                    {expiresIn :"1h"}
+                );
         return res.status(201).json({
             "message" :"User created Successfully!",
+            "token":token,
             "userId": newUser._id
         });
     }
