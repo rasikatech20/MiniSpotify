@@ -1,34 +1,35 @@
-import {useState,useEffect} from "react"
+
 import "../style/BottomBar.css"
 
-export default function BottomBar({s}){
-    const [song,setSong]=useState("");
-    useEffect(()=>{setSong(s)},[s]);
-
+export default function BottomBar({ s }) {
     return (
-        <div>
-            {song=="" && (
+        <div className="bottom-player-content">
+            {!s && (
                 <h4>No Current Song Playing</h4>
             )}
-            {song && (
-                <div className="song-card">
-                    <img src={song.imageURL} alt="song pic" />
-                    <div className="specific">
-                        <p>{song.songName}</p>
-                        <p>{song.artist}</p>
+
+            {s && (
+                <>
+                    <div className="song-card">
+                        <img src={s.imageURL} alt="song pic" />
+
+                        <div className="specific">
+                            <p>{s.songName}</p>
+                            <p>{s.artist}</p>
+                        </div>
+
+                        <button>❤︎</button>
                     </div>
-                    <button>❤︎</button>
-                </div>
-            )}
-            {song && (
-                <div className="curr-song">
-                    <audio
-                        src={song.songURL}
-                        controls
-                        autoPlay
-                    />
-                </div>
+
+                    <div className="curr-song">
+                        <audio
+                            src={s.songURL}
+                            controls
+                            autoPlay
+                        />
+                    </div>
+                </>
             )}
         </div>
-    );
+    )
 }

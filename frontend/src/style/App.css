@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -59,7 +60,13 @@
     margin-top: 4px;
 }
 
-/* DASHBOARD LAYOUT */
+/* MOBILE NAVIGATION */
+
+.mobile-drawer-controls {
+    display: none;
+}
+
+/* DASHBOARD */
 
 .dashboard-body {
     width: 100%;
@@ -93,17 +100,27 @@
     left: 0;
     width: 100%;
     min-height: 75px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 0 15px;
     background: #111;
     z-index: 30;
 }
 
-/* LOGOUT */
+.bottom-logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: static;
+}
+
+/* Ensure logout isn't floating */
 
 .logOut {
-    position: fixed;
-    right: 20px;
-    bottom: 90px;
-    z-index: 40;
+    position: static;
+    display: flex;
 }
 
 /* DRAWER OVERLAY */
@@ -122,11 +139,17 @@
     .current-song {
         display: none;
     }
+
+    .bottom-bar {
+        gap: 6px;
+        padding: 0 10px;
+    }
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
+
     .header {
         height: 68px;
         padding: 0 12px;
@@ -151,11 +174,40 @@
         display: none;
     }
 
+    /* NAVIGATION BUTTONS */
+
+    .mobile-drawer-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 12px;
+        padding: 10px 14px;
+        background: #101010;
+    }
+
+    .mobile-drawer-controls button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 25px;
+        border: 1px solid rgba(255, 105, 70, 0.4);
+        background: linear-gradient(135deg, #321914, #1c1211);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    /* DASHBOARD */
+
     .dashboard-body {
         display: block;
         min-height: calc(100vh - 68px);
         padding: 12px;
-        padding-bottom: 100px;
+        padding-bottom: 115px;
     }
 
     .mainbar {
@@ -170,7 +222,7 @@
         display: block;
         position: fixed;
         top: 68px;
-        bottom: 74px;
+        bottom: 100px;
         left: 0;
         width: min(315px, 85vw);
         z-index: 60;
@@ -199,7 +251,7 @@
         display: block;
         position: fixed;
         top: 68px;
-        bottom: 74px;
+        bottom: 100px;
         right: 0;
         width: min(315px, 85vw);
         z-index: 60;
@@ -216,80 +268,28 @@
     .drawer-overlay {
         display: block;
         position: fixed;
-        inset: 68px 0 74px;
+        inset: 68px 0 100px;
         background: rgba(0, 0, 0, 0.55);
         z-index: 55;
     }
 
-    /* PLAYER */
+    /* BOTTOM PLAYER */
 
     .bottom-bar {
-        min-height: 74px;
-    }
-
-    .logOut {
-        right: 12px;
-        bottom: 85px;
-    }
-}
-/* Mobile navigation buttons */
-.mobile-drawer-controls {
-    display: none;
-}
-
-/* Logout inside bottom player */
-.bottom-logout {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Remove old floating logout positioning */
-.logOut {
-    display: none;
-}
-
-@media (max-width: 600px) {
-
-    .mobile-drawer-controls {
-        display: flex;
-        gap: 10px;
-        padding: 8px 12px;
-        background: #101010;
-    }
-
-    .mobile-drawer-controls button {
-        flex: 1;
-        padding: 10px 6px;
-        border-radius: 10px;
-        border: 1px solid rgba(255, 105, 70, 0.4);
-        background: linear-gradient(135deg, #321914, #1c1211);
-        color: white;
-        font-size: 12px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .mobile-drawer-controls button:active {
-        background: #a93420;
-    }
-
-    /* Bottom player + logout */
-    .bottom-bar {
-        display: grid;
+        min-height: 100px;
         grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 10px;
-        box-sizing: border-box;
+        gap: 4px;
+        padding: 4px 8px;
     }
 
     .bottom-logout {
-        flex-shrink: 0;
+        align-self: center;
+        justify-self: end;
     }
 
-    .bottom-logout .logOut {
-        display: block;
-        position: static;
+    .bottom-logout .logout button {
+        padding: 8px 10px;
+        font-size: 10px;
+        gap: 4px;
     }
 }

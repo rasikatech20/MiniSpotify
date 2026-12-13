@@ -1,11 +1,12 @@
 
-/* OUTER WRAPPER */
+/* PLAYER CONTENT */
 
-.bottom-bar > div {
+.bottom-player-content {
     width: 100%;
+    min-width: 0;
     min-height: 75px;
     display: grid;
-    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    grid-template-columns: minmax(180px, 300px) minmax(0, 1fr);
     align-items: center;
     gap: 20px;
     padding: 8px 20px;
@@ -15,18 +16,16 @@
 
 /* EMPTY STATE */
 
-.bottom-bar > div > h4 {
+.bottom-player-content > h4 {
     grid-column: 1 / -1;
-    margin: 0;
     text-align: center;
-    color: #8f8f8f;
+    color: #999;
     font-size: 14px;
-    font-weight: 500;
 }
 
 /* SONG INFO */
 
-.bottom-bar .song-card {
+.bottom-player-content .song-card {
     grid-column: 1;
     display: flex;
     align-items: center;
@@ -35,15 +34,9 @@
     min-width: 0;
     padding: 6px 8px;
     border-radius: 10px;
-    background: transparent;
-    box-sizing: border-box;
 }
 
-.bottom-bar .song-card:hover {
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.bottom-bar .song-card img {
+.bottom-player-content .song-card img {
     width: 48px;
     height: 48px;
     min-width: 48px;
@@ -51,13 +44,13 @@
     object-fit: cover;
 }
 
-.bottom-bar .specific {
+.bottom-player-content .specific {
     flex: 1;
     min-width: 0;
     text-align: left;
 }
 
-.bottom-bar .specific p:first-child {
+.bottom-player-content .specific p:first-child {
     margin: 0 0 3px;
     color: #f5f5f5;
     font-size: 14px;
@@ -67,7 +60,7 @@
     text-overflow: ellipsis;
 }
 
-.bottom-bar .specific p:last-child {
+.bottom-player-content .specific p:last-child {
     margin: 0;
     color: #9a9a9a;
     font-size: 12px;
@@ -76,9 +69,7 @@
     text-overflow: ellipsis;
 }
 
-/* HEART BUTTON */
-
-.bottom-bar .song-card button {
+.bottom-player-content .song-card button {
     background: transparent;
     border: none;
     color: #ff654d;
@@ -88,18 +79,18 @@
     flex-shrink: 0;
 }
 
-/* AUDIO PLAYER */
+/* AUDIO */
 
-.bottom-bar .curr-song {
+.bottom-player-content .curr-song {
     grid-column: 2;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     width: 100%;
     min-width: 0;
 }
 
-.bottom-bar .curr-song audio {
+.bottom-player-content .curr-song audio {
     width: 100%;
     max-width: 520px;
     height: 38px;
@@ -112,13 +103,13 @@
 /* TABLET */
 
 @media (max-width: 900px) {
-    .bottom-bar > div {
-        grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
-        gap: 12px;
-        padding: 8px 12px;
+    .bottom-player-content {
+        grid-template-columns: minmax(130px, 220px) minmax(0, 1fr);
+        gap: 10px;
+        padding: 8px 10px;
     }
 
-    .bottom-bar .song-card img {
+    .bottom-player-content .song-card img {
         width: 42px;
         height: 42px;
         min-width: 42px;
@@ -128,54 +119,49 @@
 /* MOBILE */
 
 @media (max-width: 600px) {
-    .bottom-bar {
-        min-height: 90px;
-    }
-
-    .bottom-bar > div {
-        min-height: 90px;
+    .bottom-player-content {
+        min-height: 88px;
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto auto;
-        gap: 2px;
-        padding: 5px 12px;
+        gap: 3px;
+        padding: 5px 8px;
     }
 
-    .bottom-bar .song-card {
+    .bottom-player-content .song-card {
         grid-column: 1;
-        padding: 2px 4px;
-        gap: 9px;
+        padding: 2px;
+        gap: 8px;
     }
 
-    .bottom-bar .song-card img {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
+    .bottom-player-content .song-card img {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
     }
 
-    .bottom-bar .specific p:first-child {
+    .bottom-player-content .specific p:first-child {
         font-size: 12px;
     }
 
-    .bottom-bar .specific p:last-child {
+    .bottom-player-content .specific p:last-child {
         font-size: 10px;
     }
 
-    .bottom-bar .song-card button {
+    .bottom-player-content .song-card button {
         display: none;
     }
 
-    .bottom-bar .curr-song {
+    .bottom-player-content .curr-song {
         grid-column: 1;
-        width: 100%;
     }
 
-    .bottom-bar .curr-song audio {
+    .bottom-player-content .curr-song audio {
         width: 100%;
         max-width: none;
-        height: 32px;
+        height: 30px;
     }
 
-    .bottom-bar > div > h4 {
+    .bottom-player-content > h4 {
         font-size: 12px;
     }
 }
