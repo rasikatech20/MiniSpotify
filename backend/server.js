@@ -22,6 +22,6 @@ mongoose.connect(process.env.MONGO_URI).then(()=>{
     console.log("MongoDB connection failed",error);
 })
 
-app.listen(5000,()=>{
+app.listen(process.env.PORT,()=>{
     console.log("backend running!");
 })
