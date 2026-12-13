@@ -4,13 +4,14 @@ import {useParams} from "react-router-dom"
 import axios from "axios"
 import api from "../api.js"
 
-export default function CurrentSongBar({s}){
+export default function CurrentSongBar({s, onRecentUpdated}){
     const [song,setSong]=useState("");
     const {id}=useParams();
     async function addToRecents(s){
         try{
             const url=`/users/${id}/addToRecent/${s._id}`;
             const response=await api.patch(url);
+            onRecentUpdated();
         }
         catch(Error){
             console.log(Error);
@@ -18,7 +19,7 @@ export default function CurrentSongBar({s}){
     }
     useEffect(()=>{
         setSong(s);
-        if(s)
+        if(s?._id)
             addToRecents(s);
     },[s]);
     return (

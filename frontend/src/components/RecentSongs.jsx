@@ -4,7 +4,7 @@ import "../style/RecentSongs.css"
 import {useParams} from "react-router-dom"
 import api from "../api.js"
 
-export default function RecentSongs({s ,setCurrSong}){
+export default function RecentSongs({s ,setCurrSong, refresh}){
     const [song,setSong]=useState([]);
     const [msg,setMsg]=useState("");
     const {id}=useParams();
@@ -22,7 +22,7 @@ export default function RecentSongs({s ,setCurrSong}){
     }
     useEffect(()=>{
         getRecentSongs();
-    },[s]);
+    },[s, refresh]);
 
     return (
         <div className="recents">

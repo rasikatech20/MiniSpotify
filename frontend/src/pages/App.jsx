@@ -18,6 +18,7 @@ export default function App() {
     const [user, setUser] = useState("")
     const [currSong, setCurrSong] = useState("")
     const [activeDrawer, setActiveDrawer] = useState(null)
+    const [recentRefresh, setRecentRefresh] = useState(0);
 
     const touchStart = useRef(null)
 
@@ -140,11 +141,12 @@ export default function App() {
                     <RecentSongs
                         s={currSong}
                         setCurrSong={setCurrSong}
+                        refresh={recentRefresh}
                     />
                 </div>
 
                 <div className={`current-song ${activeDrawer === "right" ? "drawer-open" : ""}`}>
-                    <CurrentSongBar s={currSong} />
+                    <CurrentSongBar s={currSong} onRecentUpdated={() => setRecentRefresh(prev => prev + 1)}/>
                 </div>
             </div>
 
